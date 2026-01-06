@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan Sunvai - Official Grievance Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="themes.css">
+    <script src="theme-toggle.js"></script>
+    <style>
+        /* Auth Page Specific Styles */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--color-background) 0%, var(--color-surface-elevated) 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 153, 51, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(19, 136, 8, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .auth-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-container img {
+            height: 100px;
+            width: auto;
+            filter: drop-shadow(0 4px 12px rgba(255, 153, 51, 0.3));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .auth-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-saffron), var(--color-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .auth-header .subtitle {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .auth-header .tagline {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .role-card {
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .role-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .role-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-saffron), var(--color-green));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .role-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .role-card:hover {
+            border-color: var(--color-saffron);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--color-saffron);
+        }
+
+        .role-card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-saffron) 0%, var(--color-saffron-dark) 100%);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 24px rgba(255, 153, 51, 0.3);
+        }
+
+        .role-card:nth-child(2) .role-card-icon {
+            background: linear-gradient(135deg, var(--color-green) 0%, var(--color-green-dark) 100%);
+            box-shadow: 0 8px 24px rgba(19, 136, 8, 0.3);
+        }
+
+        .role-card-icon svg {
+            width: 48px;
+            height: 48px;
+            color: white;
+        }
+
+        .role-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .role-card-description {
+            color: var(--color-text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .role-card-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-top: 1px solid var(--color-border);
+            padding-top: 1.5rem;
+        }
+
+        .role-card-features li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .role-card-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-saffron);
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .role-card:nth-child(2) .role-card-features li::before {
+            color: var(--color-green);
+        }
+
+        .auth-footer {
+            text-align: center;
+            padding-top: 2rem;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--color-border);
+            animation: fadeIn 0.6s ease-out 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .auth-footer a {
+            color: var(--color-saffron);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .auth-footer a:hover {
+            color: var(--color-saffron-light);
+        }
+
+        /* Theme Toggle Fix */
+        .theme-toggle-wrapper {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 1000;
+        }
+
+        #theme-toggle {
+            /* Use the theme-toggle-btn class styles from styles.css */
+            background: var(--color-surface-elevated) !important;
+            border: 1.5px solid var(--color-border) !important;
+        }
+
+        @media (max-width: 768px) {
+            .auth-header h1 {
+                font-size: 2rem;
+            }
+
+            .role-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .role-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="logo-container">
+                <img src="logo.png" alt="Jan Sunvai Logo">
+            </div>
+            <h1>जन सुनवाई</h1>
+            <p class="subtitle">Unified Public Grievance Redressal System</p>
+            <p class="tagline">Empowering Citizens, Strengthening Governance</p>
+        </div>
+
+        <div class="role-grid">
+            <!-- Citizen Role Card -->
+            <a href="#" onclick="selectRole('citizen'); return false;" class="role-card">
+                <div class="role-card-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <h2 class="role-card-title">Citizen Portal</h2>
+                <p class="role-card-description">Lodge grievances, track status, and access public information transparently.</p>
+                <ul class="role-card-features">
+                    <li>Submit and track grievances</li>
+                    <li>Real-time status updates</li>
+                    <li>DigiLocker verification</li>
+                    <li>Multilingual support</li>
+                </ul>
+            </a>
+
+            <!-- Government Official Role Card -->
+            <a href="#" onclick="selectRole('official'); return false;" class="role-card">
+                <div class="role-card-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h2 class="role-card-title">Department Official</h2>
+                <p class="role-card-description">Manage cases, review complaints, and streamline resolution workflows.</p>
+                <ul class="role-card-features">
+                    <li>Dashboard analytics</li>
+                    <li>Case management tools</li>
+                    <li>Department coordination</li>
+                    <li>Performance metrics</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="auth-footer">
+            <p>&copy; 2026 Government of India. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8125rem;">
+                Built with <span style="color: var(--color-saffron);">❤</span> for transparent governance
+            </p>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle-wrapper">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        function selectRole(role) {
+            // Add loading state
+            const card = event.target.closest('.role-card');
+            if (card) {
+                card.style.opacity = '0.6';
+                card.style.pointerEvents = 'none';
+            }
+            
+            sessionStorage.setItem('userRole', role);
+            
+            // Smooth transition
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 200);
+        }
+    </script>
+</body>
+
+</html>
